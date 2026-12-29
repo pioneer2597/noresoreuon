@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Online giving transaction page for Noretsoret">
+<title>Online Giving | Noretsoret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: lightpink;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(235, 231, 231, 0.55);
+  z-index: -1;
+}
+
+#giving-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#giving-section .tx-card {
+  width: 100%;
+  max-width: 520px;
+  background: whitesmoke;
+  padding: 34px 30px;
+  border-radius: 18px;
+  border-top: 6px solid #bf3f3f;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+#giving-section .tx-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#giving-section .tx-header h2 {
+  color: #b72323;
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+}
+
+#giving-section .tx-header p {
+  color: #555;
+  font-size: 0.92rem;
+}
+
+#giving-section .method-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+#giving-section .method-btn {
+  padding: 12px;
+  border: 2px solid #d8caca;
+  background: white;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #444;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#giving-section .method-btn.active {
+  border-color: #bf3f3f;
+  background: #bf3f3f;
+  color: white;
+}
+
+#giving-section .mpesa-mode-box {
+  background: #fff;
+  border: 1.5px solid #e2c8c8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+#giving-section .mpesa-mode-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+#giving-section .mpesa-mode-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#giving-section .mode-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1.5px solid #e5d6d6;
+  border-radius: 10px;
+  background: #fafafa;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+}
+
+#giving-section .mode-option input[type="radio"] {
+  accent-color: #bf3f3f;
+  cursor: pointer;
+}
+
+#giving-section .mpesa-recipient-box {
+  background: #fff;
+  border: 1.5px solid #e2c8c8;
+  border-left: 4px solid #bf3f3f;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#giving-section .mpesa-recipient-box small {
+  display: block;
+  color: #666;
+  font-size: 0.78rem;
+}
+
+#giving-section .mpesa-recipient-box strong {
+  color: #222;
+  font-size: 1.35rem;
+  letter-spacing: 0.8px;
+}
+
+#giving-section .copy-num-btn {
+  background: #bf3f3f;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+#giving-section .copy-num-btn:hover {
+  background: #9e2f2f;
+}
+
+#giving-section .manual-steps {
+  background: #fff;
+  border: 1px solid #e5d6d6;
+  border-radius: 12px;
+  padding: 14px 16px 14px 32px;
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1.7;
+}
+
+#giving-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#giving-section .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#giving-section .form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#giving-section .form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #333;
+}
+
+#giving-section input,
+#giving-section select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.96rem;
+  background: white;
+  outline: none;
+}
+
+#giving-section input:focus,
+#giving-section select:focus {
+  border-color: #bf3f3f;
+}
+
+#giving-section .hidden {
+  display: none;
+}
+
+#giving-section .pay-btn {
+  margin-top: 6px;
+  background: #bf3f3f;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#giving-section .pay-btn:hover {
+  background: #9e2f2f;
+}
+
+#giving-section .pay-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+#giving-section .tx-status {
+  margin-top: 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#giving-section .tx-status.pending {
+  padding: 12px 14px;
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+#giving-section .tx-status.success {
+  padding: 12px 14px;
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+#giving-section .tx-status.error {
+  padding: 12px 14px;
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+#giving-section .secure-note {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+@media (max-width: 480px) {
+  #giving-section .tx-card {
+    padding: 26px 20px;
+  }
+  #giving-section .mpesa-mode-options,
+  #giving-section .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<section id="giving-section">
+  <div class="tx-card">
+    <div class="tx-header">
+      <h2>Online Giving</h2>
+      <p>Any amount is appreciated—give freely toward fellowship, discipleship, and missions.</p>
+    </div>
+
+    <!-- Top-level tabs: M-Pesa | Card -->
+    <div class="method-tabs" role="tablist" aria-label="Payment Method">
+      <button type="button" class="method-btn active" data-method="mpesa">M-Pesa</button>
+      <button type="button" class="method-btn" data-method="card">Card</button>
+    </div>
+
+    <!-- M-Pesa Section (with 2 sub-options) -->
+    <div id="mpesaSection">
+      <div class="mpesa-mode-box" role="radiogroup" aria-label="M-Pesa Option">
+        <div class="mpesa-mode-title">Choose M-Pesa Option</div>
+        <div class="mpesa-mode-options">
+          <label class="mode-option">
+            <input type="radio" name="mpesaOption" value="copy" checked>
+            <span>Copy Till Number</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mpesaOption" value="stk">
+            <span>Lipa na M-Pesa</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- M-Pesa Sub-option 1: Copy Till Number (Manual Payment) -->
+      <div id="copyOptionPanel">
+        <div class="mpesa-recipient-box">
+          <div>
+            <small>M-Pesa Buy Goods Till Number</small>
+            <strong id="recipientNumber">.....</strong>
+          </div>
+          <button type="button" class="copy-num-btn" id="copyRecipientBtn">Copy Till</button>
+        </div>
+
+        <ol class="manual-steps">
+          <li>Go to <strong>M-Pesa</strong> on your phone.</li>
+          <li>Select <strong>Lipa na M-Pesa</strong> &rarr; <strong>Buy Goods and Services</strong>.</li>
+          <li>Enter Till Number <strong>.....</strong>.</li>
+          <li>Enter the <strong>amount</strong> and your <strong>M-Pesa PIN</strong> to confirm.</li>
+        </ol>
+      </div>
+
+      <!-- M-Pesa Sub-option 2: Lipa na M-Pesa Prompt (STK Push) -->
+      <div id="stkOptionPanel" class="hidden">
+        <form id="mpesaForm" novalidate>
+          <div class="form-group">
+            <label for="mpesaCategory">Giving Category *</label>
+            <select id="mpesaCategory" name="mpesaCategory" required>
+              <option value="Offering">Tithe / Offering</option>
+              <option value="Mission">Mission Support</option>
+              <option value="Retreat">Retreat &amp; Discipleship</option>
+              <option value="Welfare">Fellowship Welfare</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mpesaAmount">Amount (KES) *</label>
+            <input type="number" id="mpesaAmount" name="mpesaAmount" min="1" step="1" placeholder="Enter amount in KES" required>
+          </div>
+
+          <div class="form-group">
+            <label for="mpesaPhone">Your M-Pesa Phone Number *</label>
+            <input type="tel" id="mpesaPhone" name="mpesaPhone" placeholder="e.g. 0712345678 or 254712345678" pattern="^(07|01)[0-9]{8}$|^254(7|1)[0-9]{8}$" required>
+          </div>
+
+          <button type="submit" class="pay-btn" id="mpesaPayBtn">Pay with Lipa na M-Pesa</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Card Section -->
+    <div id="cardSection" class="hidden">
+      <form id="cardForm" novalidate>
+        <div class="form-group">
+          <label for="cardCategory">Giving Category *</label>
+          <select id="cardCategory" name="cardCategory" required>
+            <option value="Offering">Tithe / Offering</option>
+            <option value="Mission">Mission Support</option>
+            <option value="Retreat">Retreat &amp; Discipleship</option>
+            <option value="Welfare">Fellowship Welfare</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cardAmount">Amount (KES) *</label>
+          <input type="number" id="cardAmount" name="cardAmount" min="1" step="1" placeholder="Enter amount in KES" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cardNumber">Card Number *</label>
+          <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cardExpiry">Expiry (MM/YY) *</label>
+            <input type="text" id="cardExpiry" name="cardExpiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required>
+          </div>
+          <div class="form-group">
+            <label for="cardCvv">CVV *</label>
+            <input type="text" id="cardCvv" name="cardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" required>
+          </div>
+        </div>
+
+        <button type="submit" class="pay-btn" id="cardPayBtn">Pay with Card</button>
+      </form>
+    </div>
+
+    <div id="txStatus" class="tx-status" role="status" aria-live="polite"></div>
+
+    <p class="secure-note" id="footerNote">M-Pesa Buy Goods payments go directly to Till <strong>......</strong>.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const MPESA_TILL = "......";
+  // Replace with your live backend URLs once deployed
+  const MPESA_ENDPOINT = "https://your-backend.onrender.com/api/mpesa/stkpush";
+  const CARD_ENDPOINT  = "https://your-backend.onrender.com/api/payments/card";
+
+  const section          = document.getElementById("giving-section");
+  const methodBtns       = section.querySelectorAll(".method-btn");
+  const mpesaSection     = section.querySelector("#mpesaSection");
+  const cardSection      = section.querySelector("#cardSection");
+  const mpesaRadios      = section.querySelectorAll('input[name="mpesaOption"]');
+  const copyOptionPanel  = section.querySelector("#copyOptionPanel");
+  const stkOptionPanel   = section.querySelector("#stkOptionPanel");
+  const recipientNumber  = section.querySelector("#recipientNumber");
+  const copyRecipientBtn = section.querySelector("#copyRecipientBtn");
+  const mpesaForm        = section.querySelector("#mpesaForm");
+  const cardForm         = section.querySelector("#cardForm");
+  const cardNumber       = section.querySelector("#cardNumber");
+  const cardExpiry       = section.querySelector("#cardExpiry");
+  const cardCvv          = section.querySelector("#cardCvv");
+  const mpesaPayBtn      = section.querySelector("#mpesaPayBtn");
+  const cardPayBtn       = section.querySelector("#cardPayBtn");
+  const txStatus         = section.querySelector("#txStatus");
+  const footerNote       = section.querySelector("#footerNote");
+
+  recipientNumber.textContent = MPESA_TILL;
+
+  function normalizeKenyanPhone(raw) {
+    const digits = raw.replace(/\D/g, "");
+    if (/^0[71]\d{8}$/.test(digits)) return "254" + digits.slice(1);
+    if (/^254[71]\d{8}$/.test(digits)) return digits;
+    return null;
+  }
+
+  function clearStatus() {
+    txStatus.className = "tx-status";
+    txStatus.textContent = "";
+  }
+
+  function setStatus(message, type) {
+    txStatus.textContent = message;
+    txStatus.className = `tx-status ${type}`;
+  }
+
+  // Top-level tabs: M-Pesa vs Card
+  methodBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const method = btn.dataset.method;
+      methodBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      clearStatus();
+
+      if (method === "mpesa") {
+        mpesaSection.classList.remove("hidden");
+        cardSection.classList.add("hidden");
+        footerNote.innerHTML = `M-Pesa Buy Goods payments go directly to Till <strong>${MPESA_TILL}</strong>.`;
+      } else {
+        mpesaSection.classList.add("hidden");
+        cardSection.classList.remove("hidden");
+        footerNote.textContent = "Card payments are processed securely.";
+      }
+    });
+  });
+
+  // Sub-options under M-Pesa: Copy Till vs Lipa na M-Pesa
+  mpesaRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      clearStatus();
+      if (radio.value === "copy") {
+        copyOptionPanel.classList.remove("hidden");
+        stkOptionPanel.classList.add("hidden");
+      } else {
+        copyOptionPanel.classList.add("hidden");
+        stkOptionPanel.classList.remove("hidden");
+      }
+    });
+  });
+
+  // Copy Till button
+  copyRecipientBtn.addEventListener("click", async () => {
+    const originalText = copyRecipientBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(MPESA_TILL);
+      copyRecipientBtn.textContent = "Copied!";
+    } catch (err) {
+      copyRecipientBtn.textContent = MPESA_TILL;
+    }
+    setTimeout(() => {
+      copyRecipientBtn.textContent = originalText;
+    }, 1800);
+  });
+
+  // Card input formatting
+  cardNumber.addEventListener("input", () => {
+    const digits = cardNumber.value.replace(/\D/g, "").slice(0, 19);
+    cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+  });
+
+  cardExpiry.addEventListener("input", () => {
+    const digits = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+    cardExpiry.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+  });
+
+  cardCvv.addEventListener("input", () => {
+    cardCvv.value = cardCvv.value.replace(/\D/g, "").slice(0, 4);
+  });
+
+  // Lipa na M-Pesa (STK Push) submit
+  mpesaForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    if (!mpesaForm.checkValidity()) {
+      mpesaForm.reportValidity();
+      return;
+    }
+
+    const amount = Number(section.querySelector("#mpesaAmount").value);
+    if (!Number.isInteger(amount) || amount <= 0) {
+      setStatus("Please enter a valid whole KES amount (1 or more).", "error");
+      return;
+    }
+
+    const normalizedPhone = normalizeKenyanPhone(section.querySelector("#mpesaPhone").value.trim());
+    if (!normalizedPhone) {
+      setStatus("Enter a valid Safaricom/Airtel number (07..., 01..., or 254...).", "error");
+      return;
+    }
+
+    const category = section.querySelector("#mpesaCategory").value;
+    const originalText = mpesaPayBtn.textContent;
+    mpesaPayBtn.disabled = true;
+    mpesaPayBtn.textContent = "Sending prompt...";
+    setStatus(`Sending Lipa na M-Pesa prompt for KES ${amount} to ${normalizedPhone}...`, "pending");
+
+    try {
+      const res = await fetch(MPESA_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phone: normalizedPhone,
+          tillNumber: MPESA_TILL,
+          transactionType: "CustomerBuyGoodsOnline",
+          amount,
+          category
+        })
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        setStatus(`Lipa na M-Pesa prompt for KES ${amount} sent. Check your phone and enter your PIN to complete.`, "pending");
+        mpesaForm.reset();
+      } else {
+        setStatus(data.message || `Could not initiate Lipa na M-Pesa payment to Till ${MPESA_TILL}.`, "error");
+      }
+    } catch (err) {
+      setStatus(`Online prompt is not connected yet. Please use "Copy Till Number" to pay via Till ${MPESA_TILL}.`, "error");
+    } finally {
+      mpesaPayBtn.disabled = false;
+      mpesaPayBtn.textContent = originalText;
+    }
+  });
+
+  // Card submit
+  cardForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    if (!cardForm.checkValidity()) {
+      cardForm.reportValidity();
+      return;
+    }
+
+    const amount = Number(section.querySelector("#cardAmount").value);
+    if (!Number.isInteger(amount) || amount <= 0) {
+      setStatus("Please enter a valid whole KES amount (1 or more).", "error");
+      return;
+    }
+
+    const rawCard = cardNumber.value.replace(/\s+/g, "");
+    const expiry = cardExpiry.value.trim();
+    const cvv = cardCvv.value.trim();
+
+    if (rawCard.length < 13 || !/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry) || cvv.length < 3) {
+      setStatus("Enter a valid card number, expiry (MM/YY), and CVV.", "error");
+      return;
+    }
+
+    const category = section.querySelector("#cardCategory").value;
+    const originalText = cardPayBtn.textContent;
+    cardPayBtn.disabled = true;
+    cardPayBtn.textContent = "Processing...";
+    setStatus("Processing card transaction...", "pending");
+
+    try {
+      const res = await fetch(CARD_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cardNumber: rawCard,
+          expiry,
+          cvv,
+          amount,
+          category,
+          currency: "KES"
+        })
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        setStatus(data.message || `Card payment of KES ${amount} completed.`, "success");
+        cardForm.reset();
+      } else {
+        setStatus(data.message || "Unable to process card transaction.", "error");
+      }
+    } catch (err) {
+      setStatus("Card payment gateway is not connected yet. Please use M-Pesa.", "error");
+    } finally {
+      cardPayBtn.disabled = false;
+      cardPayBtn.textContent = originalText;
+    }
+  });
+})();
+</script>
+</body>
+</html>
